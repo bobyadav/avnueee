@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study in Japan - Premium Education Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c60c30;
+            --base-bg: #ffffff;
+            --overlay: rgba(50, 50, 50, 0.75);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --alt-section: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #555555;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--base-bg);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.45),
+                rgba(0, 0, 0, 0.45)
+              ),
+              url("https://images.pexels.com/photos/3408354/pexels-photo-3408354.jpeg?auto=compress&cs=tinysrgb&w=1600");background-size: cover;background-position: center;background-repeat: no-repeat;
+            background-blend-mode: overlay;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--overlay);
+            z-index: 1;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #9a0920;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(198, 12, 48, 0.4);
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .section-alt {
+            background-color: var(--alt-section);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .universities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .uni-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .uni-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(198, 12, 48, 0.15);
+        }
+
+        .uni-card-header {
+            background: linear-gradient(135deg, #333333, #555555);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .uni-card-content {
+            padding: 25px;
+        }
+
+        .uni-card-content p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .uni-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .uni-link:hover {
+            color: #9a0920;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .course-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cost-table th {
+            background: linear-gradient(135deg, #333333, #555555);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .cost-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        .cost-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cost-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .experience-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .experience-card-content {
+            padding: 25px;
+        }
+
+        .experience-card-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .experience-card-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .opportunities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .opportunity-card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            border-left: 6px solid var(--primary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .opportunity-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .opportunity-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .post-study {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .post-study-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .post-study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-study-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .post-study-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .final-cta {
+            background: linear-gradient(135deg, #333333, #555555);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .cta-btn {
+            background: var(--primary);
+        }
+
+        .final-cta .cta-btn:hover {
+            background: #9a0920;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .universities {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Study in Japan</h1>
+            <p>Blend of Tradition and Innovation in Asia's Leading Economy</p>
+            <button class="cta-btn">Start Your Journey</button>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title">Why Study in Japan?</h2>
+        <div class="benefits">
+            <div class="benefit-card">
+                <h3>Innovation Hub</h3>
+                <p>Access to cutting-edge technology, robotics, and advanced research facilities.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Affordable Tuition</h3>
+                <p>Lower tuition fees compared to USA and UK, with scholarships widely available.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Cultural Immersion</h3>
+                <p>Experience unique blend of traditional and modern Japanese culture and society.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Safe Environment</h3>
+                <p>Japan consistently ranks as world's safest countries with excellent infrastructure.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Scholarship Opportunities</h3>
+                <p>MEXT and university scholarships providing full or partial funding for international students.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Career Building</h3>
+                <p>Work experience opportunities and strong ties to global Japanese corporations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <h2 class="section-title">Popular Universities</h2>
+        <div class="universities">
+            <div class="uni-card">
+                <div class="uni-card-header">
+                    <h3>University of Tokyo</h3>
+                </div>
+                <div class="uni-card-content">
+                    <p>Japan's top-ranked university with world-leading programs in science and engineering.</p>
+                    <a href="https://www.u-tokyo.ac.jp" target="_blank" class="uni-link">Visit Website →</a>
+                </div>
+            </div>
+            <div class="uni-card">
+                <div class="uni-card-header">
+                    <h3>Kyoto University</h3>
+                </div>
+                <div class="uni-card-content">
+                    <p>Ancient university in Kyoto with strong research and traditional culture.</p>
+                    <a href="https://www.kyoto-u.ac.jp" target="_blank" class="uni-link">Visit Website →</a>
+                </div>
+            </div>
+            <div class="uni-card">
+                <div class="uni-card-header">
+                    <h3>Osaka University</h3>
+                </div>
+                <div class="uni-card-content">
+                    <p>Leading research institution with excellent engineering and science programs.</p>
+                    <a href="https://www.osaka-u.ac.jp" target="_blank" class="uni-link">Visit Website →</a>
+                </div>
+            </div>
+            <div class="uni-card">
+                <div class="uni-card-header">
+                    <h3>Tokyo Institute of Technology</h3>
+                </div>
+                <div class="uni-card-content">
+                    <p>Japan's premier technology university with cutting-edge research and innovation.</p>
+                    <a href="https://www.titech.ac.jp" target="_blank" class="uni-link">Visit Website →</a>
+                </div>
+            </div>
+            <div class="uni-card">
+                <div class="uni-card-header">
+                    <h3>Tohoku University</h3>
+                </div>
+                <div class="uni-card-content">
+                    <p>Strong research university with programs in engineering, science, and medicine.</p>
+                    <a href="https://www.tohoku.ac.jp" target="_blank" class="uni-link">Visit Website →</a>
+                </div>
+            </div>
+            <div class="uni-card">
+                <div class="uni-card-header">
+                    <h3>Waseda University</h3>
+                </div>
+                <div class="uni-card-content">
+                    <p>Private university with strong humanities and business programs.</p>
+                    <a href="https://www.waseda.jp" target="_blank" class="uni-link">Visit Website →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Popular Courses</h2>
+        <div class="courses">
+            <div class="course-card">
+                <h3>Engineering & Robotics</h3>
+                <p>World-class engineering programs with focus on automation and robotics technology.</p>
+            </div>
+            <div class="course-card">
+                <h3>Electronics & Materials</h3>
+                <p>Advanced programs in semiconductor technology and materials science.</p>
+            </div>
+            <div class="course-card">
+                <h3>Medicine & Health</h3>
+                <p>Medical and health science programs with modern healthcare practices.</p>
+            </div>
+            <div class="course-card">
+                <h3>Business & Economics</h3>
+                <p>Programs focused on Asian markets and international business perspectives.</p>
+            </div>
+            <div class="course-card">
+                <h3>Computer Science & AI</h3>
+                <p>Advanced IT programs including artificial intelligence and machine learning.</p>
+            </div>
+            <div class="course-card">
+                <h3>Japanese Language</h3>
+                <p>Intensive language programs for international students building communication skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <h2 class="section-title">Tuition & Living Cost</h2>
+        <table class="cost-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Annual Cost (JPY)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tuition</td>
+                    <td>¥500,000 - ¥1,200,000</td>
+                </tr>
+                <tr>
+                    <td>Accommodation</td>
+                    <td>¥600,000 - ¥1,200,000</td>
+                </tr>
+                <tr>
+                    <td>Food & Dining</td>
+                    <td>¥600,000 - ¥900,000</td>
+                </tr>
+                <tr>
+                    <td>Books & Supplies</td>
+                    <td>¥200,000 - ¥300,000</td>
+                </tr>
+                <tr>
+                    <td>Transportation</td>
+                    <td>¥200,000 - ¥350,000</td>
+                </tr>
+                <tr>
+                    <td>Health Insurance</td>
+                    <td>¥200,000 - ¥400,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Total (Estimated)</strong></td>
+                    <td><strong>¥2,300,000 - ¥4,350,000</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2 class="section-title">Experience Life in Japan</h2>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <img 
+  src="https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg?auto=compress&cs=tinysrgb&w=400&h=220"
+  alt="Mount Fuji Japan scenic view"
+  loading="lazy"
+  style="width:100%; height:220px; object-fit:cover;"
+>
+                <div class="experience-card-content">
+                    <h3>Natural Beauty</h3>
+                    <p>Mount Fuji, temples, gardens, and stunning natural landscapes throughout Japan.</p>
+                </div>
+            </div>
+            <div class="experience-card">
+                <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=220&fit=crop" alt="Japanese Sushi">
+                <div class="experience-card-content">
+                    <h3>Culinary Excellence</h3>
+                    <p>Sushi, ramen, kaiseki, and diverse regional cuisines of incredible quality.</p>
+                </div>
+            </div>
+            <div class="experience-card">
+                <img 
+  src="https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=400&h=220"
+  alt="Kyoto temple in Japan"
+  loading="lazy"
+  style="width:100%; height:220px; object-fit:cover;"
+>
+                <div class="experience-card-content">
+                    <h3>Cultural Heritage</h3>
+                    <p>Ancient temples, tea ceremonies, martial arts, and living traditions.</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <h2 class="section-title">Work Opportunities</h2>
+        <div class="opportunities">
+            <div class="opportunity-card">
+                <h3>Part-Time Work</h3>
+                <p>Work up to 20 hours per week with study visa, full-time during breaks.</p>
+            </div>
+            <div class="opportunity-card">
+                <h3>Language Schools</h3>
+                <p>English teaching and tutoring opportunities widely available in Japan.</p>
+            </div>
+            <div class="opportunity-card">
+                <h3>Research & Internships</h3>
+                <p>Research assistant positions and corporate internships at leading companies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Post-Study Options</h2>
+        <div class="post-study">
+            <div class="post-study-card">
+                <h3>Work Visa</h3>
+                <p>Transition to work visa with employment in occupations requiring higher education.</p>
+            </div>
+            <div class="post-study-card">
+                <h3>Entrepreneur Visa</h3>
+                <p>Start your own business in Japan with specialized visa support.</p>
+            </div>
+            <div class="post-study-card">
+                <h3>Permanent Residency</h3>
+                <p>Build pathway to long-term residency through employment and contribution.</p>
+            </div>
+        </div>
+    </section>
+
+   <section class="final-cta" style="background: linear-gradient(135deg, rgba(25, 25, 35, 0.75) 0%, rgba(40, 40, 55, 0.75) 100%), url('https://images.pexels.com/photos/3408354/pexels-photo-3408354.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover; background-blend-mode: overlay;">
+    <h2>Discover Your Future in Japan</h2>
+    <p>Experience cutting-edge technology, rich traditions, and globally respected institutions.</p>
+    <button class="cta-btn">Begin Your Application</button>
+</section>
+</body>
+</html>
